@@ -18,9 +18,9 @@ REPOS = ["offerhound", "security-lab", "rust-systems-lab"]
 
 THEMES = {
     "dark":  dict(ink="#e9e6e8", soft="#8f98a3", faint="#4a525d", rose="#e39ab8", glow="#b4627f",
-                  void="#010203", hot="#fbe3ec", page="#0d1117", star="#c9ced6"),
+                  void="#010203", body="#161c25", dim="#465060", lit="#efebed", blush="#e39ab8", hot="#fbe3ec", page="#0d1117", star="#c9ced6"),
     "light": dict(ink="#1c2026", soft="#5d6672", faint="#b9c0c9", rose="#b8436d", glow="#e7a9bf",
-                  void="#14171c", hot="#8f2149", page="#ffffff", star="#59626e"),
+                  void="#14171c", body="#1b2028", dim="#4d5766", lit="#fbf6f8", blush="#ee9dbc", hot="#8f2149", page="#ffffff", star="#59626e"),
 }
 
 
@@ -66,13 +66,30 @@ class Canvas:
                 f'{"".join(self.body)}</svg>\n')
 
 
+def step(dx, dy):
+    """A relative move, written as short as SVG allows: m.4-1.2"""
+    dx, dy = (n(v).replace("0.", ".") if abs(v) < 1 else n(v) for v in (dx, dy))
+    return f"m{dx}{'' if dy[0] == '-' else ' '}{dy}"
+
+
 def dots(points):
     """Many round dots in one path: zero-length strokes with round caps."""
     out, px, py = [], 0.0, 0.0
     for x, y in points:
         x, y = round(x, 1), round(y, 1)
-        out.append(f"m{n(x - px)} {n(y - py)}h0")
+        out.append(step(x - px, y - py) + "h0")
         px, py = x, y
+    return "".join(out)
+
+
+def specks(points, size):
+    """Like dots(), but square: each is a stroke as long as it is wide. When tiny they look the same,
+    and browsers draw thousands of them twice as fast."""
+    out, px, py = [], 0.0, 0.0
+    for x, y in points:
+        x, y = round(x - size / 2, 1), round(y, 1)
+        out.append(step(x - px, y - py) + f"h{n(size)}")
+        px, py = round(x + size, 1), y
     return "".join(out)
 
 
@@ -149,74 +166,124 @@ def banner(t):
     return c.svg()
 
 
-# ---------------------------------------------------------------- offerhound
+# ---------------------------------------------------------------- planets
+
+def sphere(count, r):
+    """Evenly spread dots over a disc, the way seeds sit in a sunflower."""
+    golden = math.pi * (3 - math.sqrt(5))
+    return [(r * math.sqrt((i + .5) / count) * math.cos(i * golden),
+             r * math.sqrt((i + .5) / count) * math.sin(i * golden)) for i in range(count)]
+
+
+def planet(t, x, y, r, count, lit, sun=0, colour=None, ring=False):
+    """A dotted planet. `lit` is how many of its dots are on the side facing the sun (angle in degrees)."""
+    s, c = math.sin(math.radians(sun)), math.cos(math.radians(sun))
+
+    def sunward(p):
+        u, v = p[0] * c + p[1] * s, p[1] * c - p[0] * s
+        return u / math.sqrt(max(r * r - v * v, 1e-6))
+
+    tidy = lambda ps: sorted(ps, key=lambda p: (round(p[1] / 4), p[0]))     # neighbours together, smaller file
+    pts = sorted(sphere(count, r - 3), key=sunward)
+    gap = math.sqrt(math.pi * r * r / count)
+    path = lambda ps, col, w: f'<path d="{specks(tidy(ps), round(w, 1))}" stroke="{col}" stroke-width="{n(w)}"/>' if ps else ""
+    half = lambda sweep: (f'<path d="M{n(-r * 1.75)} 0A{n(r * 1.75)} {n(r * .42)} 0 0 {sweep} {n(r * 1.75)} 0" fill="none" '
+                          f'stroke="{t["soft"]}" stroke-width="3" transform="rotate(-18)"/>') if ring else ""
+    return (f'<g transform="translate({n(x)} {n(y)})">{half(1)}<circle r="{n(r)}" fill="{t["body"]}"/>'
+            + path(pts[:count - lit], t["dim"], gap * .45) + path(pts[count - lit:], colour or t["lit"], gap * .62)
+            + half(0) + "</g>")
+
+
+def slingshot(stops):
+    """A route that swings around each (x, y, radius, turn) and leaves along a straight line to the next.
+    turn is 1 for clockwise, -1 for anticlockwise. It ends with a lap around the last stop."""
+    legs = []
+    for (ax, ay, ar, at), (bx, by, br, bt) in zip(stops, stops[1:]):
+        dist, k = math.hypot(bx - ax, by - ay), bt * br - at * ar
+        a = math.atan2(by - ay, bx - ax) - math.asin(k / dist)      # heading of the line touching both circles
+        ux, uy = math.sin(a), -math.cos(a)
+        legs.append(((ax + at * ar * ux, ay + at * ar * uy), (bx + bt * br * ux, by + bt * br * uy)))
+    angle = lambda c, q: math.atan2(q[1] - c[1], q[0] - c[0])
+    x, y, r, turn = stops[0]
+    start = angle(stops[0], legs[0][0]) - turn * math.radians(150)
+    d, here = f"M{n(x + r * math.cos(start))} {n(y + r * math.sin(start))}", start
+    for i, (x, y, r, turn) in enumerate(stops):
+        last = i == len(stops) - 1
+        end = here + turn * math.radians(300) if last else angle(stops[i], legs[i][0])
+        swept = (turn * (end - here)) % math.tau
+        d += (f"A{n(r)} {n(r)} 0 {int(swept > math.pi)} {int(turn > 0)} "
+              f"{n(x + r * math.cos(end))} {n(y + r * math.sin(end))}")
+        if not last:
+            d += f"L{n(legs[i][1][0])} {n(legs[i][1][1])}"
+            here = angle(stops[i + 1], legs[i][1])
+    return d
+
 
 def offerhound(t):
-    """A real run on 2 December 2026, one dot per job. Each pile is what was left after a filter."""
-    steps = [(8188, "jobs found", 8), (2640, "still fresh", 546), (968, "right level", 732),
-             (234, "right role", 894), (22, "good matches", 1050)]
-    rows, gap, floor = 60, 3.8, 234
-    c = Canvas(1200, 330, "One real run, one dot per job: " + ", ".join(f"{k:,} {label}" for k, label, _ in steps))
+    """A real run on 2 December 2026. One dot per job, so the planets are to scale.
+    The lit side of each planet is what moved on to the next one."""
+    steps = [(8188, "jobs found", 182), (2640, "still fresh", 486), (968, "right level", 694),
+             (234, "right role", 870), (22, "good matches", 1072)]
+    c = Canvas(1200, 452, "One real run as planets to scale: " + ", ".join(f"{k:,} {label}" for k, label, _ in steps))
+    cy, biggest = 180, 172
+    size = lambda count: biggest * math.sqrt(count / steps[0][0])
 
-    def pile(x, start, stop):
-        """Dots number start..stop of a pile, filled column by column from the floor up."""
-        d = ""
-        while start < stop:
-            col, row = divmod(start, rows)
-            count = min(rows - row, stop - start)
-            d += f"M{n(x + col * gap)} {n(floor - row * gap)}v{n(-(count - 1) * gap - .4)}"
-            start += count
-        return d
+    c.add(f'<path d="M{steps[0][2]} {cy}H{steps[-1][2] - 76}" stroke="{t["faint"]}" stroke-width="1.6"/>')
+    for (total, _, x), (kept, *_) in zip(steps, steps[1:]):
+        c.add(planet(t, x, cy, size(total), total, kept))
 
-    stroke = f'fill="none" stroke-linecap="round" stroke-dasharray="0 {gap}"'
-    lit = ""
-    for (total, label, x), (kept, *_) in zip(steps, steps[1:]):
-        # The bolder part is what moves on to the next pile.
-        c.add(f'<path d="{pile(x, 0, total - kept)}" {stroke} stroke="{t["faint"]}" stroke-width="2.3"/>')
-        lit += pile(x, total - kept, total)
-    c.add(f'<path d="{lit}" {stroke} stroke="{t["ink"]}" stroke-width="2.6"/>')
-
-    total, label, x = steps[-1]
-    for i in range(total):
-        cx, cy = x + 11 + i % 5 * 29, floor - 11 - i // 5 * 29
-        c.add(f'<circle cx="{cx}" cy="{cy}" r="9" fill="{t["rose"]}"/>')
+    total, _, x = steps[-1]
+    c.add(f'<g transform="translate({x} {cy})">')
+    for k, (moons, orbit, r, secs) in enumerate(((8, 42, 6.2, 40), (14, 76, 6.2, 70))):
+        c.add(f'<circle r="{orbit}" fill="none" stroke="{t["faint"]}" stroke-width="1.6"/><g class="m{k}">' + "".join(
+            f'<circle cx="{n(orbit * math.cos(math.tau * i / moons))}" cy="{n(orbit * math.sin(math.tau * i / moons))}" '
+            f'r="{r}" fill="{t["rose"]}"/>' for i in range(moons)) + "</g>")
+        c.css.append(f".m{k}{{animation:spin {secs}s linear infinite}}")
+    c.css.append("@keyframes spin{to{transform:rotate(360deg)}}")
+    c.add(f'<circle r="{n(size(total) + 2)}" fill="{t["ink"]}"/></g>')
 
     for i, (total, label, x) in enumerate(steps):
-        last = i == len(steps) - 1
-        c.add(c.text(f"{total:,}", x - 3, 284, 46, t["rose"] if last else t["ink"], "bold"),
-              c.text(label, x - 1, 317, 21, t["soft"]))
+        c.add(c.text(f"{total:,}", x, 404, 46, t["rose"] if i == 4 else t["ink"], "bold", "middle"),
+              c.text(label, x, 438, 21, t["soft"], "regular", "middle"))
     return c.svg()
 
 
-# ---------------------------------------------------------------- threathunter
-
 def threathunter(t):
-    """17 findings from the sample run. 10 of them turn out to be one attack."""
-    c = Canvas(1200, 324, "17 scattered findings. A line links 10 of them into one attack.")
-    chain = [(92, 150, "password guessing", 1), (214, 78, "root login", -1), (322, 232, "new root account", 1),
-             (470, 128, "watchdog script", -1), (622, 196, "implant hides in memory", 1),
-             (742, 92, "backdated cron job", -1), (856, 154, "", 1), (930, 236, "", 1), (1018, 130, "+4 more", -1),
-             (1128, 182, "", -1)]
-    noise = [(66, 272), (372, 34), (520, 286), (596, 46), (906, 38), (1064, 288), (1140, 62)]
+    """The sample run. Each planet is something the attacker did, in order. The asteroids are the other 7 findings."""
+    c = Canvas(1200, 376, "10 planets joined by one route, and 7 asteroids that have nothing to do with it.")
+    # x, y, radius, label, label side, share of the planet that is lit, ring
+    stops = [(106, 176, 46, "password guessing", 1, .55, False), (244, 116, 30, "root login", -1, .5, False),
+             (356, 262, 24, "new root account", 1, .5, True), (502, 136, 35, "watchdog script", -1, .62, False),
+             (650, 240, 50, "implant hides in memory", 1, .09, False), (786, 122, 23, "backdated cron job", -1, .5, True),
+             (890, 222, 19, "", -1, .5, False), (970, 306, 26, "", 1, .6, False), (1046, 160, 23, "+4 more", -1, .5, False),
+             (1142, 252, 31, "", 1, .5, False)]
+    rocks = [(36, 348), (92, 52), (378, 40), (640, 46), (966, 52), (852, 346), (1166, 96)]
+    room = lambda r, ring: r * 1.9 + 4 if ring else r + 10          # how wide the route swings
 
-    d = f"M{chain[0][0]} {chain[0][1]}"
-    d += "".join(f"L{x} {y}" for x, y, *_ in chain[1:])
-    for x, y in noise:
-        c.add(f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="{t["faint"]}" stroke-width="2.5"/>')
-    c.add(f'<path d="{d}" fill="none" stroke="{t["faint"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 9"/>',
-          f'<path class="l" pathLength="100" d="{d}" fill="none" stroke="{t["rose"]}" stroke-width="3" '
-          'stroke-linejoin="round" stroke-dasharray="100 100"/>')
-    c.add(c.text("unrelated", noise[0][0] + 18, noise[0][1] + 6, 19, t["soft"]))
-    c.css.append("@keyframes l{0%{stroke-dashoffset:100}50%,94%{stroke-dashoffset:0;opacity:1}"
-                 "99%{stroke-dashoffset:0;opacity:0}to{stroke-dashoffset:100;opacity:0}}"
-                 ".l{animation:l 12s linear infinite}")
-    for i, (x, y, label, side) in enumerate(chain):
-        first = i == 0
-        c.add(f'<circle cx="{x}" cy="{y}" r="{12 if first else 9}" fill="{t["rose"] if first else t["ink"]}"/>')
+    route = slingshot([(x, y, room(r, ring), -side if i else 1) for i, (x, y, r, _, side, _, ring) in enumerate(stops)])
+    c.add(f'<path d="{route}" fill="none" stroke="{t["rose"]}" stroke-width="2.6" stroke-linecap="round"/>')
+    for cls, dash, w in (("tail", "2.2 97.8", 5), ("head", "0 100", 11)):
+        c.add(f'<path class="comet {cls}" pathLength="100" d="{route}" fill="none" stroke="{t["hot"]}" stroke-width="{w}" '
+              f'stroke-linecap="round" stroke-dasharray="{dash}"/>')
+    # The head sits at the front end of the tail.
+    c.css.append("@keyframes tail{from{stroke-dashoffset:0}to{stroke-dashoffset:-97.8}}"
+                 "@keyframes head{from{stroke-dashoffset:-2.2}to{stroke-dashoffset:-100}}"
+                 ".tail{animation:tail 18s linear infinite}.head{animation:head 18s linear infinite}")
+
+    rng = random.Random(8)
+    for x, y in rocks:
+        corners = [(x + math.cos(a) * r, y + math.sin(a) * r) for a, r in
+                   ((math.tau * i / 8 + rng.uniform(-.25, .25), rng.uniform(7, 12)) for i in range(8))]
+        c.add(f'<path d="M{"L".join(f"{n(px)} {n(py)}" for px, py in corners)}Z" fill="{t["body"]}" stroke="{t["soft"]}" '
+              'stroke-width="2" stroke-linejoin="round"/>')
+    c.add(c.text("unrelated", rocks[0][0] + 22, rocks[0][1] + 6, 19, t["soft"]))
+
+    for i, (x, y, r, label, side, share, ring) in enumerate(stops):
+        count = round(math.pi * r * r / 11)
+        c.add(planet(t, x, y, r, count, round(count * share), -145, t["blush"] if i == 0 else None, ring))
         if label:
             width = len(label) * FONT["regular"]["advance"] * 21 / 1000
-            tx = max(x - width / 2, 4)
-            c.add(c.text(label, tx, y + 50 if side > 0 else y - 34, 21, t["soft"]))
+            c.add(c.text(label, max(x - width / 2, 4), y + room(r, ring) + 28 if side > 0 else y - room(r, ring) - 13, 21, t["soft"]))
     return c.svg()
 
 
