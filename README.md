@@ -29,7 +29,7 @@ I like knowing how things work under the hood, mostly operating systems and netw
   </picture>
 </a>
 
-A job hunting tool. It reads company job boards, drops the jobs that don't fit you, and rewrites your resume for the ones that do, using only what's true about you. The picture is a real run from 2 December. Each dot is a job, and the bright ones made it to the next pile.
+A job hunting tool. It reads company job boards, drops the jobs that don't fit you, and rewrites your resume for the ones that do, using only what's true about you. The picture is a real run from 2 December. Each dot is a job, and the bolder part of each pile made it to the next one.
 
 Written in Python, and the core has no dependencies. You can [try it in your browser](https://vo1dfull.github.io/offerhound/app/) or [read more about it](https://vo1dfull.github.io/offerhound/).
 

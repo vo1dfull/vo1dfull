@@ -171,7 +171,7 @@ def offerhound(t):
     stroke = f'fill="none" stroke-linecap="round" stroke-dasharray="0 {gap}"'
     lit = ""
     for (total, label, x), (kept, *_) in zip(steps, steps[1:]):
-        # The bright part is what moves on to the next pile.
+        # The bolder part is what moves on to the next pile.
         c.add(f'<path d="{pile(x, 0, total - kept)}" {stroke} stroke="{t["faint"]}" stroke-width="2.3"/>')
         lit += pile(x, total - kept, total)
     c.add(f'<path d="{lit}" {stroke} stroke="{t["ink"]}" stroke-width="2.6"/>')
