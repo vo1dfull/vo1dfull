@@ -76,7 +76,7 @@ Where I'm learning Rust by going low-level. Early days.
 
 <img src="assets/workstation.png" align="right" width="32%" alt="A little corner of the internet">
 
-Technology is the main rabbit hole, but not the only one. I'm into gaming and the industry around it, music and guitar, and the occasional deep dive into how something works just because it caught my attention.
+Technology is the main rabbit hole, but not the only one. I'm into gaming and the industry around it, and the occasional deep dive into how something works just because it caught my attention.
 
 I like building things, but I also like understanding why they work.
 
