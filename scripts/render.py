@@ -88,8 +88,8 @@ def banner(t):
     ox, oy, r = x0 + adv * 1.5 - 8, base - FONT["word"]["x"] * size / 2000, 46
 
     c.defs.append(
-        f'<radialGradient id="halo"><stop offset="0" stop-color="{t["glow"]}" stop-opacity=".7"/>'
-        f'<stop offset=".35" stop-color="{t["glow"]}" stop-opacity=".34"/><stop offset=".65" stop-color="{t["glow"]}" stop-opacity=".09"/>'
+        f'<radialGradient id="halo"><stop offset="0" stop-color="{t["glow"]}" stop-opacity=".6"/>'
+        f'<stop offset=".35" stop-color="{t["glow"]}" stop-opacity=".22"/><stop offset=".65" stop-color="{t["glow"]}" stop-opacity=".05"/>'
         f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>'
         f'<linearGradient id="fade" x1="{n(ox)}" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">'
         '<stop offset=".05" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/>'
@@ -179,10 +179,7 @@ def offerhound(t):
     total, label, x = steps[-1]
     for i in range(total):
         cx, cy = x + 11 + i % 5 * 29, floor - 11 - i // 5 * 29
-        c.add(f'<g transform="translate({cx} {cy})"><circle r="13" fill="{t["glow"]}" opacity=".28"/>'
-              f'<circle class="k" r="7.5" fill="{t["rose"]}" style="animation-delay:{i * .07:.2f}s"/></g>')
-    c.css.append("@keyframes k{0%{transform:scale(1)}4%{transform:scale(1.5)}12%,to{transform:scale(1)}}"
-                 ".k{animation:k 7s ease-out infinite}")
+        c.add(f'<circle cx="{cx}" cy="{cy}" r="9" fill="{t["rose"]}"/>')
 
     for i, (total, label, x) in enumerate(steps):
         last = i == len(steps) - 1
@@ -198,26 +195,24 @@ def threathunter(t):
     c = Canvas(1200, 324, "17 scattered findings. A line links 10 of them into one attack.")
     chain = [(92, 150, "password guessing", 1), (214, 78, "root login", -1), (322, 232, "new root account", 1),
              (470, 128, "watchdog script", -1), (622, 196, "implant hides in memory", 1),
-             (742, 92, "backdated cron job", -1), (856, 154, "", 1), (930, 236, "", 1), (1018, 130, "", -1),
+             (742, 92, "backdated cron job", -1), (856, 154, "", 1), (930, 236, "", 1), (1018, 130, "+4 more", -1),
              (1128, 182, "", -1)]
     noise = [(66, 272), (372, 34), (520, 286), (596, 46), (906, 38), (1064, 288), (1140, 62)]
 
     d = f"M{chain[0][0]} {chain[0][1]}"
-    for (ax, ay, *_), (bx, by, *_) in zip(chain, chain[1:]):
-        mx = (ax + bx) / 2
-        d += f"C{n(mx)} {ay} {n(mx)} {by} {bx} {by}"
+    d += "".join(f"L{x} {y}" for x, y, *_ in chain[1:])
     for x, y in noise:
         c.add(f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="{t["faint"]}" stroke-width="2.5"/>')
     c.add(f'<path d="{d}" fill="none" stroke="{t["faint"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 9"/>',
-          f'<path class="l" pathLength="100" d="{d}" fill="none" stroke="{t["rose"]}" stroke-width="3.5" '
-          'stroke-linecap="round" stroke-dasharray="100 100"/>')
+          f'<path class="l" pathLength="100" d="{d}" fill="none" stroke="{t["rose"]}" stroke-width="3" '
+          'stroke-linejoin="round" stroke-dasharray="100 100"/>')
+    c.add(c.text("unrelated", noise[0][0] + 18, noise[0][1] + 6, 19, t["soft"]))
     c.css.append("@keyframes l{0%{stroke-dashoffset:100}50%,94%{stroke-dashoffset:0;opacity:1}"
                  "99%{stroke-dashoffset:0;opacity:0}to{stroke-dashoffset:100;opacity:0}}"
                  ".l{animation:l 12s linear infinite}")
     for i, (x, y, label, side) in enumerate(chain):
         first = i == 0
-        c.add(f'<circle cx="{x}" cy="{y}" r="20" fill="{t["glow"]}" opacity=".28"/>'
-              f'<circle cx="{x}" cy="{y}" r="{10 if first else 8}" fill="{t["rose"] if first else t["ink"]}"/>')
+        c.add(f'<circle cx="{x}" cy="{y}" r="{12 if first else 9}" fill="{t["rose"] if first else t["ink"]}"/>')
         if label:
             width = len(label) * FONT["regular"]["advance"] * 21 / 1000
             tx = max(x - width / 2, 4)
@@ -271,8 +266,7 @@ def galaxy(t, data):
         c.add(f'<g {plane}><circle r="{n(rad)}" fill="none" stroke="{t["soft"]}" stroke-width="1.6" opacity=".45"/>'
               f'<g class="o" style="--a:{n(a)}deg;transform:rotate({n(a)}deg)"><g transform="translate({n(rad)})">'
               f'<g class="u" style="--a:{n(a)}deg;transform:rotate({n(-a)}deg)"><g transform="scale(1 {1 / k:.4f}) rotate({-tilt})">'
-              f'<circle r="{n(size * 2.3)}" fill="url(#halo)"/><circle r="{n(size)}" fill="{t["ink"]}"/>'
-              f'<circle r="{n(size)}" fill="none" stroke="{t["rose"]}" stroke-width="3"/>'
+              f'<circle r="{n(size)}" fill="{t["ink"]}" stroke="{t["page"]}" stroke-width="4"/>'
               + c.text(repo["name"], 0, size + 30, 23, t["ink"], "bold", "middle", halo)
               + c.text(f'{repo["commits"]} {word}', 0, size + 54, 18, t["soft"], "regular", "middle", halo)
               + "</g></g></g></g></g>")

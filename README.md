@@ -8,17 +8,15 @@
 </p>
 
 <p align="center">
-  <b>Adarsh Chaudhary</b> · computer science undergrad, cybersecurity
+  <b>Adarsh Chaudhary</b>, computer science and cybersecurity student
   <br><br>
-  <a href="https://adarshchaudhary.xyz">portfolio</a> ·
-  <a href="https://www.linkedin.com/in/adarshchaudharycs">linkedin</a> ·
-  <a href="mailto:ad7rshchaudhary@gmail.com">email</a> ·
+  <a href="https://adarshchaudhary.xyz">portfolio</a> &nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/adarshchaudharycs">linkedin</a> &nbsp;&nbsp;
+  <a href="mailto:ad7rshchaudhary@gmail.com">email</a> &nbsp;&nbsp;
   <a href="https://www.instagram.com/ad7rrsh">instagram</a>
 </p>
 
-I'm interested in the layers beneath the interface: how software is built, how operating systems behave, how networks communicate, and how systems fail. So I build things, and I break things in a lab.
-
-I don't have everything figured out. That's kind of the point.
+I like knowing how things work under the hood, mostly operating systems and networks, and how they break. I'm still early in this, and a lot of what's here I made to learn something.
 
 ## work
 
@@ -31,9 +29,9 @@ I don't have everything figured out. That's kind of the point.
   </picture>
 </a>
 
-A job hunting tool that reads official job boards, throws out what doesn't fit you, and tailors your resume without making anything up. That's a real run above, one dot per job: **8,188 found, 22 worth reading**. The bright part of each pile is what made it to the next one.
+A job hunting tool. It reads company job boards, drops the jobs that don't fit you, and rewrites your resume for the ones that do, using only what's true about you. The picture is a real run from 2 December. Each dot is a job, and the bright ones made it to the next pile.
 
-`Python` · zero dependencies in the core · [open it in your browser](https://vo1dfull.github.io/offerhound/app/) · [website](https://vo1dfull.github.io/offerhound/)
+Written in Python, and the core has no dependencies. You can [try it in your browser](https://vo1dfull.github.io/offerhound/app/) or [read more about it](https://vo1dfull.github.io/offerhound/).
 
 ### [threathunter](https://github.com/vo1dfull/security-lab/tree/main/threathunter)
 
@@ -44,20 +42,20 @@ A job hunting tool that reads official job boards, throws out what doesn't fit y
   </picture>
 </a>
 
-An intrusion checker for Linux. Most scanners hand you a flat list of problems. This one works out which of them belong to the same attack, rebuilds the timeline, then removes the attacker in one move. In the staged attack it ships with, **10 of 17 findings were one break-in**.
+Checks a Linux machine for signs of a break-in, works out which ones belong to the same attack, and puts them in order. It can also kick the attacker out, and it freezes their processes before removing anything so nothing can restart itself. The picture is the test attack from the repo, where 10 of the 17 things it found were one break-in.
 
-`Bash` · part of [security-lab](https://github.com/vo1dfull/security-lab) · [how the storyline works](https://github.com/vo1dfull/security-lab/blob/main/threathunter/docs/ATTACK_STORYLINE.md)
+Written in Bash. It's part of [security-lab](https://github.com/vo1dfull/security-lab), and [this page](https://github.com/vo1dfull/security-lab/blob/main/threathunter/docs/ATTACK_STORYLINE.md) explains how it links things together.
 
 ### [rust-systems-lab](https://github.com/vo1dfull/rust-systems-lab)
 
-Where I'm learning Rust by going low-level. Early days.
+Where I'm learning Rust. Not much in it yet.
 
 ## now
 
 <table>
   <tr><td><b>learning</b></td><td>Rust (ownership, memory safety), C++ and problem solving</td></tr>
   <tr><td><b>digging into</b></td><td>Linux, operating systems, network protocols</td></tr>
-  <tr><td><b>practising</b></td><td>security, through labs and tools I build myself</td></tr>
+  <tr><td><b>practising</b></td><td>security, in labs and by building my own tools</td></tr>
   <tr><td><b>also using</b></td><td>Python, Bash, JavaScript, Java, Git, VS Code</td></tr>
 </table>
 
@@ -70,22 +68,20 @@ Where I'm learning Rust by going low-level. Early days.
   </picture>
 </a>
 
-<p align="center"><sub>bigger planet, more commits this past year. redrawn every monday.</sub></p>
+<p align="center"><sub>Bigger planets have more commits from the past year. Updates every Monday.</sub></p>
 
 ## outside the terminal
 
 <img src="assets/workstation.png" align="right" width="32%" alt="A little corner of the internet">
 
-Technology is the main rabbit hole, but not the only one. I'm into gaming and the industry around it, and the occasional deep dive into how something works just because it caught my attention.
+Mostly gaming, and I follow the industry side of it too. I also end up in rabbit holes about how random things work.
 
-I like building things, but I also like understanding why they work.
-
-If you're building something interesting, working on open source, or want to talk tech, [say hi](mailto:ad7rshchaudhary@gmail.com).
+If you want to talk tech or build something together, [email me](mailto:ad7rshchaudhary@gmail.com).
 
 <br clear="both">
 
 <p align="center">
   <code>[ process exited with code 0 ]</code>
   <br>
-  <sub>still learning. still building. see you in the logs.</sub>
+  <sub>see you in the logs</sub>
 </p>
