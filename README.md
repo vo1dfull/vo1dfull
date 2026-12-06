@@ -1,114 +1,91 @@
-<div align="center">
+<p align="center">
+  <a href="https://adarshchaudhary.xyz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+      <img src="assets/banner-light.svg" width="100%" alt="vo1dfull. The o is a black hole: scattered dots fall in from the left, neat rows come out on the right. curiosity in ; systems out">
+    </picture>
+  </a>
+</p>
 
-# `vo1dfull`
+<p align="center">
+  <b>Adarsh Chaudhary</b> · computer science undergrad, cybersecurity
+  <br><br>
+  <a href="https://adarshchaudhary.xyz">portfolio</a> ·
+  <a href="https://www.linkedin.com/in/adarshchaudharycs">linkedin</a> ·
+  <a href="mailto:ad7rshchaudhary@gmail.com">email</a> ·
+  <a href="https://www.instagram.com/ad7rrsh">instagram</a>
+</p>
 
-**curiosity in ; systems out**
-
-<br>
-
-**Adarsh Chaudhary** · Computer Science undergraduate · Cybersecurity
-
-`building things` · `understanding systems` · `breaking things in a lab`
-
-[portfolio](https://adarshchaudhary.xyz) · [linkedin](https://www.linkedin.com/in/adarshchaudharycs) · [instagram](https://www.instagram.com/ad7rrsh)
-
-</div>
-
----
-
-```bash
-adarsh@vo1dfull:~$ cat about.txt
-```
-
-I'm a Computer Science student interested in the layers beneath the interface: how software is built, how operating systems behave, how networks communicate, and how systems fail.
-
-I spend my time learning, building projects, experimenting with Linux, and getting more comfortable with the fundamentals that make good engineering possible.
+I'm interested in the layers beneath the interface: how software is built, how operating systems behave, how networks communicate, and how systems fail. So I build things, and I break things in a lab.
 
 I don't have everything figured out. That's kind of the point.
 
-<div align="center">
-  <img src="assets/workstation.png" width="447" alt="A little corner of the internet">
-  <br>
-  <sub>a little corner of the internet.</sub>
-</div>
+## work
 
----
+### [offerhound](https://github.com/vo1dfull/offerhound)
 
-## `01 / current focus`
+<a href="https://github.com/vo1dfull/offerhound">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/offerhound-dark.svg">
+    <img src="assets/offerhound-light.svg" width="100%" alt="A grid of 8,188 dots, one per job posting. A scan passes over them and 22 stay lit.">
+  </picture>
+</a>
 
-| Area | What I'm working on |
-|:--|:--|
-| `programming` | Strengthening C++ and problem-solving fundamentals |
-| `rust` | Learning ownership, memory safety and systems programming |
-| `systems` | Linux, operating systems and how software interacts with hardware |
-| `networking` | Protocols, network fundamentals and troubleshooting |
-| `cybersecurity` | Learning security concepts through labs and practical projects |
+A job hunting tool that reads official job boards, throws out what doesn't fit you, and tailors your resume without making anything up. One real run read **8,188 postings and kept 22**. That's them above, one dot each.
 
-## `02 / selected work`
+`Python` · zero dependencies in the core · [open it in your browser](https://vo1dfull.github.io/offerhound/app/) · [website](https://vo1dfull.github.io/offerhound/)
+
+### [threathunter](https://github.com/vo1dfull/security-lab/tree/main/threathunter)
+
+<a href="https://github.com/vo1dfull/security-lab/tree/main/threathunter">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/threathunter-dark.svg">
+    <img src="assets/threathunter-light.svg" width="100%" alt="17 scattered findings. A line links 10 of them in order: password guessing, root login, new root account, watchdog script, implant hides in memory, backdated cron job, and four more.">
+  </picture>
+</a>
+
+An intrusion checker for Linux. Most scanners hand you a flat list of problems. This one works out which of them belong to the same attack, rebuilds the timeline, then removes the attacker in one move. In the staged attack it ships with, **10 of 17 findings were one break-in**.
+
+`Bash` · part of [security-lab](https://github.com/vo1dfull/security-lab) · [how the storyline works](https://github.com/vo1dfull/security-lab/blob/main/threathunter/docs/ATTACK_STORYLINE.md)
+
+### [rust-systems-lab](https://github.com/vo1dfull/rust-systems-lab)
+
+Where I'm learning Rust by going low-level. Early days.
+
+## now
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/vo1dfull/rust-systems-lab">rust-systems-lab ↗</a></h3>
-      <sub>RUST / SYSTEMS PROGRAMMING</sub>
-      <p>Experiments in Rust, systems programming, memory safety and practical tooling.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/vo1dfull/security-lab">security-lab ↗</a></h3>
-      <sub>CYBERSECURITY / NETWORKING</sub>
-      <p>Hands-on security experiments, network analysis, threat hunting and detection engineering.</p>
-    </td>
-  </tr>
+  <tr><td><b>learning</b></td><td>Rust (ownership, memory safety), C++ and problem solving</td></tr>
+  <tr><td><b>digging into</b></td><td>Linux, operating systems, network protocols</td></tr>
+  <tr><td><b>practising</b></td><td>security, through labs and tools I build myself</td></tr>
+  <tr><td><b>also using</b></td><td>Python, Bash, JavaScript, Java, Git, VS Code</td></tr>
 </table>
 
-## `03 / tech stack & tools`
+## repository galaxy
 
-**Languages**
+<a href="https://github.com/vo1dfull?tab=repositories">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vo1dfull/vo1dfull/galaxy/galaxy-dark.svg">
+    <img src="https://raw.githubusercontent.com/vo1dfull/vo1dfull/galaxy/galaxy-light.svg" width="100%" alt="A slowly turning spiral galaxy with my repositories orbiting it as planets">
+  </picture>
+</a>
 
-<div>
-  <img src="https://skillicons.dev/icons?i=cpp,rust,python,java,js&theme=dark" alt="C++, Rust, Python, Java and JavaScript">
-</div>
+<p align="center"><sub>bigger planet, more commits this past year. redrawn every monday.</sub></p>
 
-**Environment & workflow**
+## outside the terminal
 
-<div>
-  <img src="https://skillicons.dev/icons?i=linux,bash,git,github,vscode&theme=dark" alt="Linux, Bash, Git, GitHub and VS Code">
-</div>
+<img src="assets/workstation.png" align="right" width="32%" alt="A little corner of the internet">
 
-<sub>This is a snapshot of tools I use or am actively learning — not a claim of mastery.</sub>
-
-## `04 / repository galaxy`
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/vo1dfull/vo1dfull/output/repository-galaxy.gif" width="100%" alt="Animated galaxy mapping my GitHub repositories and commit activity">
-  <sub>projects, experiments and ideas orbiting a common core.</sub>
-</div>
-
-## `05 / outside the terminal`
-
-Technology is the main rabbit hole, but not the only one. I'm into gaming, the wider gaming industry, music and guitar, and the occasional deep dive into how something works just because it caught my attention.
+Technology is the main rabbit hole, but not the only one. I'm into gaming and the industry around it, music and guitar, and the occasional deep dive into how something works just because it caught my attention.
 
 I like building things, but I also like understanding why they work.
 
-## `06 / contact`
+If you're building something interesting, working on open source, or want to talk tech, [say hi](mailto:ad7rshchaudhary@gmail.com).
 
-If you're building something interesting, working on open source, or want to talk tech, feel free to reach out.
+<br clear="both">
 
-- **Portfolio:** [adarshchaudhary.xyz](https://adarshchaudhary.xyz)
-- **LinkedIn:** [adarshchaudharycs](https://www.linkedin.com/in/adarshchaudharycs)
-- **Instagram:** [ad7rrsh](https://www.instagram.com/ad7rrsh)
-- **Email:** [ad7rshchaudhary@gmail.com](mailto:ad7rshchaudhary@gmail.com)
-
----
-
-<div align="center">
-
-```text
-[ process exited with code 0 ]
-
-still learning. still building. see you in the logs.
-```
-
-<sub>Thanks for stopping by.</sub>
-
-</div>
+<p align="center">
+  <code>[ process exited with code 0 ]</code>
+  <br>
+  <sub>still learning. still building. see you in the logs.</sub>
+</p>
