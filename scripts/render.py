@@ -152,35 +152,42 @@ def banner(t):
 # ---------------------------------------------------------------- offerhound
 
 def offerhound(t):
-    """One dot per job posting from a real run: 178 x 46 = 8,188. The big ones are the 22 it kept."""
-    cols, rows, gap = 178, 46, 6.6
-    c = Canvas(1200, 324, "8,188 dots, one per job posting. 22 of them stay lit.")
-    ox, oy = (1200 - (cols - 1) * gap) / 2, (324 - (rows - 1) * gap) / 2
-    grid = "".join(f"M{n(ox)} {n(oy + j * gap)}h{n((cols - 1) * gap + .5)}" for j in range(rows))
-    line = f'd="{grid}" fill="none" stroke-linecap="round" stroke-dasharray="0 {gap}"'
+    """A real run on 2 December 2026, one dot per job. Each pile is what was left after a filter."""
+    steps = [(8188, "jobs found", 8), (2640, "still fresh", 546), (968, "right level", 732),
+             (234, "right role", 894), (22, "good matches", 1050)]
+    rows, gap, floor = 60, 3.8, 234
+    c = Canvas(1200, 330, "One real run, one dot per job: " + ", ".join(f"{k:,} {label}" for k, label, _ in steps))
 
-    rng, kept = random.Random(5), []
-    while len(kept) < 22:
-        p = (rng.randrange(5, cols - 5), rng.randrange(3, rows - 3))
-        if all(math.hypot(p[0] - q[0], p[1] - q[1]) > 13 for q in kept):
-            kept.append(p)
+    def pile(x, start, stop):
+        """Dots number start..stop of a pile, filled column by column from the floor up."""
+        d = ""
+        while start < stop:
+            col, row = divmod(start, rows)
+            count = min(rows - row, stop - start)
+            d += f"M{n(x + col * gap)} {n(floor - row * gap)}v{n(-(count - 1) * gap - .4)}"
+            start += count
+        return d
 
-    c.defs.append('<linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-                  '<stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
-                  '</linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="324">'
-                  '<rect class="scan" x="-320" width="300" height="324" fill="url(#g)"/></mask>')
-    c.add(f'<path {line} stroke="{t["faint"]}" stroke-width="2.3" opacity=".75"/>',
-          f'<g mask="url(#m)"><path {line} stroke="{t["ink"]}" stroke-width="3"/></g>')
-    c.css.append("@keyframes scan{0%{transform:none}45%,to{transform:translateX(1560px)}}"
-                 ".scan{animation:scan 11s linear infinite}")
-    for i, j in kept:
-        x, y = ox + i * gap, oy + j * gap
-        hit = (x + 20) / 1560 * 45          # moment the scan passes this dot, in % of the loop
-        delay = -(11 - hit / 100 * 11)
-        c.add(f'<g transform="translate({n(x)} {n(y)})"><circle r="15" fill="{t["glow"]}" opacity=".28"/>'
-              f'<circle class="k" r="6.2" fill="{t["rose"]}" style="animation-delay:{delay:.2f}s"/></g>')
-    c.css.append("@keyframes k{0%{transform:scale(1)}3%{transform:scale(1.9)}14%,to{transform:scale(1)}}"
-                 ".k{animation:k 11s ease-out infinite}")
+    stroke = f'fill="none" stroke-linecap="round" stroke-dasharray="0 {gap}"'
+    lit = ""
+    for (total, label, x), (kept, *_) in zip(steps, steps[1:]):
+        # The bright part is what moves on to the next pile.
+        c.add(f'<path d="{pile(x, 0, total - kept)}" {stroke} stroke="{t["faint"]}" stroke-width="2.3"/>')
+        lit += pile(x, total - kept, total)
+    c.add(f'<path d="{lit}" {stroke} stroke="{t["ink"]}" stroke-width="2.6"/>')
+
+    total, label, x = steps[-1]
+    for i in range(total):
+        cx, cy = x + 11 + i % 5 * 29, floor - 11 - i // 5 * 29
+        c.add(f'<g transform="translate({cx} {cy})"><circle r="13" fill="{t["glow"]}" opacity=".28"/>'
+              f'<circle class="k" r="7.5" fill="{t["rose"]}" style="animation-delay:{i * .07:.2f}s"/></g>')
+    c.css.append("@keyframes k{0%{transform:scale(1)}4%{transform:scale(1.5)}12%,to{transform:scale(1)}}"
+                 ".k{animation:k 7s ease-out infinite}")
+
+    for i, (total, label, x) in enumerate(steps):
+        last = i == len(steps) - 1
+        c.add(c.text(f"{total:,}", x - 3, 284, 46, t["rose"] if last else t["ink"], "bold"),
+              c.text(label, x - 1, 317, 21, t["soft"]))
     return c.svg()
 
 

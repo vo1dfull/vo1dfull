@@ -27,11 +27,11 @@ I don't have everything figured out. That's kind of the point.
 <a href="https://github.com/vo1dfull/offerhound">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/offerhound-dark.svg">
-    <img src="assets/offerhound-light.svg" width="100%" alt="A grid of 8,188 dots, one per job posting. A scan passes over them and 22 stay lit.">
+    <img src="assets/offerhound-light.svg" width="100%" alt="One real run, one dot per job. 8,188 jobs found, 2,640 still fresh, 968 at the right level, 234 in the right role, 22 good matches.">
   </picture>
 </a>
 
-A job hunting tool that reads official job boards, throws out what doesn't fit you, and tailors your resume without making anything up. One real run read **8,188 postings and kept 22**. That's them above, one dot each.
+A job hunting tool that reads official job boards, throws out what doesn't fit you, and tailors your resume without making anything up. That's a real run above, one dot per job: **8,188 found, 22 worth reading**. The bright part of each pile is what made it to the next one.
 
 `Python` · zero dependencies in the core · [open it in your browser](https://vo1dfull.github.io/offerhound/app/) · [website](https://vo1dfull.github.io/offerhound/)
 
