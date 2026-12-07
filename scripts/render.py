@@ -248,6 +248,64 @@ def offerhound(t):
     return c.svg()
 
 
+def sizehound(t):
+    """The example drive from the sizehound repo as a ringed planet. The area of a ring is the space a folder takes."""
+    folders = [(177.5, "Games"), (134.3, "Users"), (44.9, "Virtual Machines"), (30.3, "Backups"), (74.9, "everything else")]
+    c = Canvas(1200, 392, "A drive as a ringed planet: " + ", ".join(f"{name} {gib:.0f} GiB" for gib, name in folders))
+    cx, cy, size, tilt, squash, inner, outer, gap = 424, 196, 88, 14, .33, 120, 414, 12
+    rng = random.Random(4)
+
+    # Ring edges, so that every GiB gets the same area and the last ring ends at `outer`.
+    def edges(per_gib):
+        out, r = [], inner
+        for gib, _ in folders:
+            end = math.sqrt(r * r + gib * per_gib)
+            out.append((r, end))
+            r = end + gap
+        return out
+    lo, hi = 1, 2000
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if edges(mid)[-1][1] < outer else (lo, mid)
+    rings = edges(lo)
+
+    back, front = [], []
+    for k, (a, b) in enumerate(rings):
+        lets = max(2, round((b - a) / 6.6))
+        col = t["rose"] if k == 0 else t["star"]
+        for i in range(lets):
+            r = a + (i + .5) * (b - a) / lets
+            count = round(math.pi * r * .74 / 7)                  # specks on half a lap
+            phase, lap = rng.random(), 1.1 + k * .5                 # start each one somewhere else, or they line up
+            look = (f'class="r{k}" style="animation-delay:{-phase * lap:.2f}s" stroke-dashoffset="{-phase:.2f}" pathLength="{count}" fill="none" stroke="{col}" stroke-width="3" '
+                    f'stroke-dasharray=".46 .54" opacity="{n(rng.uniform(.55, 1))}"')
+            back.append(f'<path {look} d="M{n(-r)} 0A{n(r)} {n(r * squash)} 0 0 1 {n(r)} 0"/>')
+            front.append(f'<path {look} d="M{n(r)} 0A{n(r)} {n(r * squash)} 0 0 1 {n(-r)} 0"/>')
+        c.css.append(f".r{k}{{animation:lap {n(1.1 + k * .5)}s linear infinite}}")
+    c.css.append("@keyframes lap{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}")
+    place = f'<g transform="translate({cx} {cy}) rotate({tilt})">'
+    count = round(math.pi * size * size / 11)
+    # Where the nearest ring crosses the planet, dim the planet so the ring reads as in front.
+    a, b = rings[0]
+    c.defs.append(f'<clipPath id="p"><circle r="{size}"/></clipPath>')
+    cover = (f'<path clip-path="url(#p)" fill="{t["body"]}" opacity=".86" d="M{n(b)} 0A{n(b)} {n(b * squash)} 0 0 1 {n(-b)} 0'
+             f'H{n(-a)}A{n(a)} {n(a * squash)} 0 0 0 {n(a)} 0Z"/>')
+    c.add(place, *back, "</g>", planet(t, cx, cy, size, count, round(count * .56), -145), place, cover, *front, "</g>")
+
+    # A line from the middle of each ring to its label.
+    ca, sa = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    for k, ((a, b), (gib, name)) in enumerate(zip(rings, folders)):
+        r, y = (a + b) / 2, (62, 142, 208, 274, 340)[k]
+        x1, y1 = cx + r * ca, cy + r * sa
+        col, big = (t["rose"], 46) if k == 0 else (t["ink"], 30)
+        c.add(f'<path d="M{n(x1)} {n(y1)}L846 {y}H866" fill="none" stroke="{t["ink"]}" stroke-width="1.8"/>'
+              f'<circle cx="{n(x1)}" cy="{n(y1)}" r="5.5" fill="{t["ink"]}"/>')
+        number = f"{gib:.0f} GiB"
+        c.add(c.text(number, 878, y + big * .35, big, col, "bold"),
+              c.text(name, 878 + len(number) * .586 * big + 14, y + big * .35, 21, t["soft"]))
+    return c.svg()
+
+
 def threathunter(t):
     """The sample run. Each planet is something the attacker did, in order. The asteroids are the other 7 findings."""
     c = Canvas(1200, 376, "10 planets joined by one route, and 7 asteroids that have nothing to do with it.")
@@ -368,7 +426,8 @@ def main():
     ap.add_argument("--user", default=os.getenv("GITHUB_REPOSITORY_OWNER", "vo1dfull"))
     args = ap.parse_args()
     if args.what == "art":
-        out, jobs = ROOT / "assets", {"banner": banner, "offerhound": offerhound, "threathunter": threathunter}
+        out, jobs = ROOT / "assets", {"banner": banner, "offerhound": offerhound, "sizehound": sizehound,
+                                        "threathunter": threathunter}
     else:
         data = collect(args.user)
         out, jobs = ROOT / "dist", {"galaxy": lambda t: galaxy(t, data)}

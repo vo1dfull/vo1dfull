@@ -33,6 +33,21 @@ A job hunting tool. It reads company job boards, drops the jobs that don't fit y
 
 Written in Python, and the core has no dependencies. You can [try it in your browser](https://vo1dfull.github.io/offerhound/app/) or [read more about it](https://vo1dfull.github.io/offerhound/).
 
+### [sizehound](https://github.com/vo1dfull/rust-systems-lab/tree/main/sizehound)
+
+<a href="https://github.com/vo1dfull/rust-systems-lab/tree/main/sizehound">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sizehound-dark.svg">
+    <img src="assets/sizehound-light.svg" width="100%" alt="A drive drawn as a planet with rings, one ring per folder. Games takes 178 GiB, Users 134, Virtual Machines 45, Backups 30, and everything else 75.">
+  </picture>
+</a>
+
+Shows you what's eating your disk. You can browse a whole drive, search it and find duplicate files, and it never changes or deletes anything. On Windows it can skip listing folders and read the NTFS file table straight off the drive. On a drive with 1.2 million files, the first scan took 12 to 18 seconds that way and 4 to 8 minutes the normal way.
+
+The picture is the example drive from the repo. The bigger the ring, the more space that folder takes, so here it's the games.
+
+Written in Rust. You can [download it](https://github.com/vo1dfull/rust-systems-lab/releases/latest) for Windows, macOS and Linux. It's part of [rust-systems-lab](https://github.com/vo1dfull/rust-systems-lab), where I'm learning Rust, and there's [a guide](https://github.com/vo1dfull/rust-systems-lab/blob/main/sizehound/docs/learn.md) if you want to learn from the code too.
+
 ### [threathunter](https://github.com/vo1dfull/security-lab/tree/main/threathunter)
 
 <a href="https://github.com/vo1dfull/security-lab/tree/main/threathunter">
@@ -45,10 +60,6 @@ Written in Python, and the core has no dependencies. You can [try it in your bro
 Checks a Linux machine for signs of a break-in, works out which ones belong to the same attack, and puts them in order. It can also kick the attacker out, and it freezes their processes before removing anything so nothing can restart itself. The picture is the test attack from the repo, where 10 of the 17 things it found were one break-in. Each planet is something the attacker did, in order, and the asteroids had nothing to do with it.
 
 Written in Bash. It's part of [security-lab](https://github.com/vo1dfull/security-lab), and [this page](https://github.com/vo1dfull/security-lab/blob/main/threathunter/docs/ATTACK_STORYLINE.md) explains how it links things together.
-
-### [rust-systems-lab](https://github.com/vo1dfull/rust-systems-lab)
-
-Where I'm learning Rust. Not much in it yet.
 
 ## now
 
