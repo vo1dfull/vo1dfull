@@ -44,7 +44,7 @@ Written in Python, and the core has no dependencies. You can [try it in your bro
 
 Shows you what's eating your disk. You can browse a whole drive, search it and find duplicate files, and it never changes or deletes anything. On Windows it can skip listing folders and read the NTFS file table straight off the drive. On a drive with 1.2 million files, the first scan took 12 to 18 seconds that way and 4 to 8 minutes the normal way.
 
-The picture is the example drive from the repo. The bigger the ring, the more space that folder takes, so here it's the games.
+The picture is a made-up example drive from the repo. The bigger the ring, the more space that folder takes, so here the games are the problem.
 
 Written in Rust. You can [download it](https://github.com/vo1dfull/rust-systems-lab/releases/latest) for Windows, macOS and Linux. It's part of [rust-systems-lab](https://github.com/vo1dfull/rust-systems-lab), where I'm learning Rust, and there's [a guide](https://github.com/vo1dfull/rust-systems-lab/blob/main/sizehound/docs/learn.md) if you want to learn from the code too.
 
